@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan HTML/CSS/Javascript</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    <header class="header">
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <h1 class="header-title">Template Merli</h1>
+        <div class="user-info">
+            <span>Selamat datang, Merli</span>
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+        <aside class="sidebar" id="sidebar">
+            <nav>
+                <h2 class="sidebar-title">Menu Utama</h2>
+                <ul>
+                    <li><a href="#" class="menu-item">Dashboard</a></li>
+                    <li><a href="#" class="menu-item">Users</a></li>
+                    <li><a href="#" class="menu-item">Products</a></li>
+                    <li><a href="#" class="menu-item">Reports</a></li>
+                    <li><a href="#" class="menu-item">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h2 class="content-title">Dashboard</h2>
+                <p>Selamat datang di Dashboard Merli</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card card-blue">
+                        <h3>Total Users</h3>
+                        <p>10</p>
+                    </div>
+                    <div class="stat-card card-green">
+                        <h3>Total Products</h3>
+                        <p>567</p>
+                    </div>
+                    <div class="stat-card card-yellow">
+                        <h3>Sales Today</h3>
+                        <p>34</p>
+                    </div>
+                </div>
+
+                <br />
+                <hr />
+
+                <p id="paragrafTarget">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse
+                    repudiandae dignissimos exercitationem quaerat enim qui provident
+                    laborum, consequuntur sed voluptate illo beatae, molestiae cumque,
+                    amet quod consequatur id nostrum ducimus!
+                </p>
+                
+                <!-- tombol ubah teks -->
+                <button id="tombolUbah">Ubah Teks</button>
+                <br />
+                <hr />
+
+                <div class="galeri-container">
+                    <h2>Galeri Pemandangan</h2>
+                    
+                     <div class="galeri-grid">
+                    <div class="galeri-item" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=300" alt="Gambar pemandangan danau yang luas" />
+                    </div>
+                    <div class="galeri-item" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=300" alt="Gambar pemandangan hutan berkabut dari atas" />
+                    </div>
+                    <div class="galeri-item" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=300" alt="Gambar pemandangan gunung dengan danau biru" />
+                    </div>
+                    <div class="galeri-item" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=300" alt="Gambar air terjun yang deras di antara bebatuan" />
+                    </div>
+                </div>
+            </div>
+
+             <!-- Lightbox Modal -->
+            <div class="lightbox" id="lightbox">
+                <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#10094;</button>
+                <img id="lightboxImg" src="" alt="" />
+                <button class="lightbox-nav lightbox-next" id="lightboxNext">&#10095;</button>
+                <button class="lightbox-close" id="lightboxClose">X</button>
+            </div>
+        </div>
+    </main>      
+
+    <footer class="footer">
+        <p>Copyright &copy; 2025 | Merli</p>
+    </footer>
+
+    <script>
+
+        // === Toggle Sidebar ===
+        const hamburger = document.getElementById("hamburger");
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        hamburger.addEventListener("click", function () {
+            hamburger.classList.toggle("active");
+            sidebar.classList.toggle("active");
+            overlay.classList.toggle("active");
+        });
+        overlay.addEventListener("click", function () {
+            hamburger.classList.remove("active");
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
+        });
+
+        // === Fungsi Tombol Ubah Teks ===
+        const tombolUbah = document.getElementById("tombolUbah");
+        const paragrafTarget = document.getElementById("paragrafTarget");
+
+        tombolUbah.addEventListener("click", function () {
+            let teksBaru = prompt("Masukkan teks baru untuk paragraf:");
+            if (teksBaru && teksBaru.trim() !== "") {
+                paragrafTarget.innerHTML = teksBaru;
+                paragrafTarget.style.color = "blue";
+                paragrafTarget.style.fontSize = "20px";
+                paragrafTarget.style.backgroundColor = "#e0e0e0";
+                paragrafTarget.style.padding = "10px";
+            } else {
+                alert("Teks tidak boleh kosong!");
+            }
+        });
+
+        // === Fungsi Galeri Gambar dengan Lightbox + Navigasi ===
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const galeriItems = document.querySelectorAll(".galeri-item img");
+
+let currentIndex = 0;
+
+// Fungsi untuk menampilkan gambar di lightbox
+function showImage(index) {
+    const img = galeriItems[index];
+    lightboxImg.src = img.src.replace("w=300", "w=1200");
+    lightboxImg.alt = img.alt;
+    currentIndex = index;
+    lightbox.classList.add("active");
+}
+
+// Klik gambar kecil untuk membuka lightbox
+galeriItems.forEach((img, index) => {
+    img.addEventListener("click", () => {
+        showImage(index);
+    });
+});
+
+// Tombol Close
+lightboxClose.addEventListener("click", () => {
+    lightbox.classList.remove("active");
+});
+
+// Klik area luar gambar untuk menutup
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+        lightbox.classList.remove("active");
+    }
+});
+
+// Tombol Next
+lightboxNext.addEventListener("click", (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % galeriItems.length;
+    showImage(currentIndex);
+});
+
+// Tombol Prev
+lightboxPrev.addEventListener("click", (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + galeriItems.length) % galeriItems.length;
+    showImage(currentIndex);
+});
+
+// Navigasi keyboard (panah kiri-kanan dan Esc)
+document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("active")) return;
+    if (e.key === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % galeriItems.length;
+        showImage(currentIndex);
+    } else if (e.key === "ArrowLeft") {
+        currentIndex = (currentIndex - 1 + galeriItems.length) % galeriItems.length;
+        showImage(currentIndex);
+    } else if (e.key === "Escape") {
+        lightbox.classList.remove("active");
+    }
+});
+
+    </script>
+</body>
+</html>
